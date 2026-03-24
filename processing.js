@@ -2,8 +2,6 @@ window.processChartData = function (rawSource) {
   const model = rawSource.buildInput.model;
   const ONE_DAY = 86400000;
 
-  // OFFSET: Set to 2 days to ensure a ~25px gap from the Y-axis border
-  const OFFSET = ONE_DAY * 2;
   const X_SPLITS = 10;
 
   window.bar1Raw = model.bars[0].data.filter((d) => d[1] !== null);
@@ -17,8 +15,8 @@ window.processChartData = function (rawSource) {
   while (totalDays % X_SPLITS !== 0) totalDays++;
 
   window.chartConfig = {
-    startTs: firstTs - OFFSET,
-    endTs: firstTs + totalDays * ONE_DAY + OFFSET,
+    startTs: firstTs,
+    endTs: firstTs + totalDays * ONE_DAY,
     xInterval: (totalDays / X_SPLITS) * ONE_DAY,
   };
 

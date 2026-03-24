@@ -50,7 +50,7 @@ window.getChartOption = function (rawSource) {
       backgroundColor: "rgba(255, 255, 255, 0.98)",
       formatter: (params) => {
         const customPoint = params.find(
-          (p) => p.seriesName === "Stacked Costs"
+          (p) => p.seriesName === "Stacked Costs",
         );
         if (!customPoint || !customPoint.value) return "";
         const [ts, pink, dark, total, rHigh, rLow] = customPoint.value;
@@ -68,25 +68,25 @@ window.getChartOption = function (rawSource) {
           rangeColor,
           "Normal range",
           `${rLow.toFixed(2)} - ${rHigh.toFixed(2)}`,
-          true
+          true,
         );
         if (pink > 0)
           html += window.chartHelpers.paramsToHtmlRow(
             "#E4A3F5",
             "Cost at time of detection",
-            `$${pink.toFixed(2)}`
+            `$${pink.toFixed(2)}`,
           );
         if (dark > 0)
           html += window.chartHelpers.paramsToHtmlRow(
             "#461254",
             "Cost since time of detection",
-            `$${dark.toFixed(2)}`
+            `$${dark.toFixed(2)}`,
           );
         if (total > 0) {
           html += `<div style="margin-top:8px; border-top:1px dashed #ddd; padding-top:5px; display:flex; justify-content:space-between;">
               <span style="font-weight:bold; font-size:12px;">Total Cost</span>
               <span style="font-weight:bold; font-size:12px;">$${total.toFixed(
-                2
+                2,
               )}</span>
             </div>`;
         }
@@ -174,6 +174,7 @@ window.getChartOption = function (rawSource) {
         symbol: "circle",
         symbolSize: 14,
         showSymbol: false,
+        silent: true,
         legendHoverLink: false,
         emphasis: { disabled: true },
         itemStyle: {
@@ -185,7 +186,7 @@ window.getChartOption = function (rawSource) {
         },
         lineStyle: { width: 0 },
         data: window.alignedData.map((d) =>
-          d[0] > lastDataTs ? [d[0], null] : [d[0], d[4]]
+          d[0] > lastDataTs ? [d[0], null] : [d[0], d[4]],
         ),
         z: 2,
       },
@@ -195,6 +196,7 @@ window.getChartOption = function (rawSource) {
         symbol: "circle",
         symbolSize: 14,
         showSymbol: false,
+        silent: true,
         legendHoverLink: false,
         emphasis: { disabled: true },
         itemStyle: {
@@ -206,7 +208,7 @@ window.getChartOption = function (rawSource) {
         },
         lineStyle: { width: 0 },
         data: window.alignedData.map((d) =>
-          d[0] > lastDataTs ? [d[0], null] : [d[0], d[5]]
+          d[0] > lastDataTs ? [d[0], null] : [d[0], d[5]],
         ),
         z: 2,
       },
@@ -214,8 +216,9 @@ window.getChartOption = function (rawSource) {
         name: "Stacked Costs",
         type: "custom",
         renderItem: window.chartHelpers.renderCustomBar,
+        dimensions: ["ts", "v1", "v2", "total", "rHigh", "rLow"],
+        encode: { x: 0, y: 3 },
         data: window.alignedData,
-        // ENABLE emphasis so ECharts triggers the style changes defined in renderer
         emphasis: { disabled: false, focus: "none" },
         z: 3,
         markPoint: {

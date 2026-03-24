@@ -46,6 +46,7 @@
   });
 
   // --- INITIAL LOAD ---
-  // Default to the first data set on page load
   renderSelectedChart(window.dataSet1);
+  requestAnimationFrame(() => myChart.resize());
+  window.addEventListener("load", () => myChart.resize());
 })();
